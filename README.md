@@ -21,7 +21,7 @@ dependencies {
 <dependency>
     <groupId>com.rasedi.nexus</groupId>
     <artifactId>rasedi-java-sdk</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
 </dependency>
 ```
 
