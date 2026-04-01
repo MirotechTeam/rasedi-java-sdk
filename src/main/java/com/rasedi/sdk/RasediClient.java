@@ -13,6 +13,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * The main client for interacting with the Rasedi Payment Gateway API.
+ * Provides methods for creating payments, checking status, and canceling payments.
+ */
 public class RasediClient {
     private static final String API_BASE_URL = "https://api.rasedi.com";
     private static final int UPSTREAM_VERSION = 1;
@@ -22,8 +26,13 @@ public class RasediClient {
     private final Gson gson;
     private final boolean isTest;
 
+    /**
+     * Initializes the RasediClient with the provided credentials.
+     * @param privateKey The Ed25519 private key in PKCS8 format.
+     * @param secretKey The Rasedi secret key (starts with 'live_' or 'test_').
+     */
     public RasediClient(String privateKey, String secretKey) {
-        this.auth = new Auth(privateKey, secretKey);
+     auth = new Auth(privateKey, secretKey);
         this.isTest = secretKey.contains("test");
         this.httpClient = new OkHttpClient.Builder()
             .connectTimeout(10, TimeUnit.SECONDS)
@@ -79,14 +88,32 @@ public class RasediClient {
         }
     }
 
+    /**
+     * Creates a new payment request.
+     * @param payload The payment details including amount, gateways, and callback URLs.
+     * @return ApiResponse containing the created payment details and URL.
+     * @throws Exception If the request fails or signature cannot be generated.
+     */
     public ApiResponse<PaymentResponseBody> createPayment(CreatePaymentPayload payload) throws Exception {
         return call("/create", "POST", payload, PaymentResponseBody.class);
     }
 
+    /**
+     * Retrieves the status of a payment by its reference code.
+     * @param referenceCode The unique reference code of the payment.
+     * @return ApiResponse containing the current payment status.
+     * @throws Exception If the request fails.
+     */
     public ApiResponse<PaymentResponseBody> getPaymentByReference(String referenceCode) throws Exception {
         return call("/status/" + referenceCode, "GET", null, PaymentResponseBody.class);
     }
 
+    /**
+     * Cancels an existing payment request.
+     * @param referenceCode The unique reference code of the payment to cancel.
+     * @return ApiResponse containing the result of the cancellation.
+     * @throws Exception If the request fails.
+     */
     public ApiResponse<PaymentResponseBody> cancelPayment(String referenceCode) throws Exception {
         return call("/cancel/" + referenceCode, "PATCH", null, PaymentResponseBody.class);
     }

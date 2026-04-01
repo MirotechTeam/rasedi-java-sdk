@@ -9,6 +9,9 @@ import java.security.spec.PKCS8EncodedKeySpec;
 import java.util.Base64;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 
+/**
+ * Internal class for handling Ed25519/RSA/EC signing and authentication logic.
+ */
 public class Auth {
     private final String privateKeyPem;
     private final String keyId;
@@ -17,15 +20,32 @@ public class Auth {
         Security.addProvider(new BouncyCastleProvider());
     }
 
+    /**
+     * Initializes the Auth helper.
+     * @param privateKeyPem The private key in PEM format.
+     * @param keyId The secret key (used as keyId in hashing).
+     */
     public Auth(String privateKeyPem, String keyId) {
         this.privateKeyPem = privateKeyPem;
         this.keyId = keyId;
     }
 
+    /**
+     * Returns the key ID used for auth.
+     * @return The key ID string.
+     */
     public String getKeyId() {
         return keyId;
     }
 
+    /**
+     * Generates a cryptographic signature based on the method and URL.
+     * Supports Ed25519, RSA, and EC keys.
+     * @param method The HTTP method (GET, POST, etc.).
+     * @param relativeUrl The relative URL being called.
+     * @return Base64-encoded signature string.
+     * @throws Exception If key parsing or signing fails.
+     */
     public String makeSignature(String method, String relativeUrl) throws Exception {
         String rawSign = method + " || " + keyId + " || " + relativeUrl;
         byte[] data = rawSign.getBytes(StandardCharsets.UTF_8);

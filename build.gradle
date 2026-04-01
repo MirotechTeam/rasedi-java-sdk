@@ -7,7 +7,7 @@ plugins {
 }
 
 group = 'com.rasedi.nexus'
-version = '1.0.0'
+version = '1.0.2'
 
 repositories {
     mavenCentral()
@@ -45,7 +45,7 @@ publishing {
             pom {
                 name = 'Rasedi Java SDK'
                 description = 'The official Java SDK for Rasedi Payment Gateway.'
-                url = 'https://github.com/rasedi/rasedi-java-sdk'
+                url = 'https://github.com/MirotechTeam/rasedi-java-sdk'
                 
                 licenses {
                     license {
@@ -63,14 +63,14 @@ publishing {
                 }
                 
                 scm {
-                    connection = 'scm:git:git://github.com/rasedi/rasedi-java-sdk.git'
-                    developerConnection = 'scm:git:ssh://github.com/rasedi/rasedi-java-sdk.git'
-                    url = 'https://github.com/rasedi/rasedi-java-sdk'
+                    connection = 'scm:git:git://github.com/MirotechTeam/rasedi-java-sdk.git'
+                    developerConnection = 'scm:git:ssh://github.com/MirotechTeam/rasedi-java-sdk.git'
+                    url = 'https://github.com/MirotechTeam/rasedi-java-sdk'
                 }
 
                 issueManagement {
                     system = 'GitHub Issues'
-                    url = 'https://github.com/rasedi/rasedi-java-sdk/issues'
+                    url = 'https://github.com/MirotechTeam/rasedi-java-sdk/issues'
                 }
             }
         }

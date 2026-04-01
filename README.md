@@ -12,7 +12,7 @@ The official Java SDK for the **Rasedi Payment Gateway**. Seamlessly integrate s
 ### Gradle (Groovy)
 ```groovy
 dependencies {
-    implementation 'com.rasedi.nexus:rasedi-java-sdk:1.0.0'
+    implementation 'com.rasedi.nexus:rasedi-java-sdk:1.0.2'
 }
 ```
 
@@ -21,7 +21,7 @@ dependencies {
 <dependency>
     <groupId>com.rasedi.nexus</groupId>
     <artifactId>rasedi-java-sdk</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
 </dependency>
 ```
 

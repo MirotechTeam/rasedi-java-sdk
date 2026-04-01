@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Configuration
-VERSION="1.0.1"
+VERSION="1.0.2"
 ARTIFACT_ID="rasedi-java-sdk"
 BUNDLE_NAME="${ARTIFACT_ID}-${VERSION}-bundle.zip"
 STAGING_DIR="build/repo"
