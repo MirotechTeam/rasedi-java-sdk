@@ -1,0 +1,84 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'maven-publish'
+    id 'signing'
+
+}
+
+group = 'com.rasedi.nexus'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.77'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+    withJavadocJar()
+    withSourcesJar()
+}
+
+application {
+    mainClass = 'com.rasedi.sdk.Example'
+}
+
+publishing {
+    repositories {
+        maven {
+            name = "staging"
+            url = layout.buildDirectory.dir("repo")
+        }
+    }
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            
+            pom {
+                name = 'Rasedi Java SDK'
+                description = 'The official Java SDK for Rasedi Payment Gateway.'
+                url = 'https://github.com/rasedi/rasedi-java-sdk'
+                
+                licenses {
+                    license {
+                        name = 'The Apache License, Version 2.0'
+                        url = 'http://www.apache.org/licenses/LICENSE-2.0.txt'
+                    }
+                }
+                
+                developers {
+                    developer {
+                        id = 'rasedi'
+                        name = 'Rasedi Team'
+                        email = 'support@rasedi.com'
+                    }
+                }
+                
+                scm {
+                    connection = 'scm:git:git://github.com/rasedi/rasedi-java-sdk.git'
+                    developerConnection = 'scm:git:ssh://github.com/rasedi/rasedi-java-sdk.git'
+                    url = 'https://github.com/rasedi/rasedi-java-sdk'
+                }
+
+                issueManagement {
+                    system = 'GitHub Issues'
+                    url = 'https://github.com/rasedi/rasedi-java-sdk/issues'
+                }
+            }
+        }
+    }
+}
+
+signing {
+    sign publishing.publications.mavenJava
+}
+
+
