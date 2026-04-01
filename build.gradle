@@ -1,13 +1,13 @@
 plugins {
     id 'java'
     id 'application'
+    id 'org.jetbrains.kotlin.jvm' version '1.9.22'
     id 'maven-publish'
     id 'signing'
-
 }
 
 group = 'com.rasedi.nexus'
-version = '1.0.2'
+version = '1.0.3'
 
 repositories {
     mavenCentral()
@@ -17,6 +17,7 @@ dependencies {
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
     implementation 'com.google.code.gson:gson:2.10.1'
     implementation 'org.bouncycastle:bcprov-jdk18on:1.77'
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:1.9.22"
 }
 
 java {
@@ -28,7 +29,7 @@ java {
 }
 
 application {
-    mainClass = 'com.rasedi.sdk.Example'
+    mainClass = 'com.rasedi.sdk.KotlinExampleKt'
 }
 
 publishing {

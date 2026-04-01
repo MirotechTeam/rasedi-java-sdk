@@ -12,7 +12,7 @@ The official Java SDK for the **Rasedi Payment Gateway**. Seamlessly integrate s
 ### Gradle (Groovy)
 ```groovy
 dependencies {
-    implementation 'com.rasedi.nexus:rasedi-java-sdk:1.0.2'
+    implementation 'com.rasedi.nexus:rasedi-java-sdk:1.0.3'
 }
 ```
 
@@ -21,15 +21,13 @@ dependencies {
 <dependency>
     <groupId>com.rasedi.nexus</groupId>
     <artifactId>rasedi-java-sdk</artifactId>
-    <version>1.0.2</version>
+    <version>1.0.3</version>
 </dependency>
 ```
 
 ---
 
 ## 💳 Supported Payment Gateways
-
-You can specify one or more gateways for each payment request using the `Gateway` enum:
 
 | Gateway Code | Description | Type |
 | :--- | :--- | :--- |
@@ -45,54 +43,53 @@ You can specify one or more gateways for each payment request using the `Gateway
 ## ⚡️ Usage Guide
 
 ### 1. Initialize Client
-```java
-import com.rasedi.sdk.RasediClient;
 
-// Use your Private Key (Ed25519) and Secret Key
-String privateKey = "-----BEGIN PRIVATE KEY-----\n...";
-String secretKey = "test_...";
-RasediClient client = new RasediClient(privateKey, secretKey);
+**Java**
+```java
+RasediClient client = new RasediClient(PRIVATE_KEY, SECRET_KEY);
+```
+
+**Kotlin**
+```kotlin
+val client = RasediClient(privateKey, secretKey)
 ```
 
 ### 2. Create a Payment
+
+**Java**
 ```java
-import com.rasedi.sdk.models.CreatePaymentPayload;
-import com.rasedi.sdk.enums.Gateway;
-import java.util.Arrays;
-
 CreatePaymentPayload payload = new CreatePaymentPayload(
-    "15000",             // Amount
-    "Order_8821",        // Title
-    "Premium Subscription", // Description
-    Arrays.asList(Gateway.ZAIN, Gateway.CREDIT_CARD), // Allowed Gateways
-    "https://yoursite.com/callback",   // Redirect after payment
-    "https://yoursite.com/webhook",    // Server-to-server notification
-    true,   // collectFeeFromCustomer
-    true,   // collectCustomerEmail
-    false   // collectCustomerPhoneNumber
+    "15000", "Order_8821", "Description",
+    Arrays.asList(Gateway.ZAIN, Gateway.CREDIT_CARD),
+    "https://callback.url", "https://webhook.url",
+    true, true, false
 );
-
 var response = client.createPayment(payload);
-if (response.statusCode == 200) {
-    String checkoutUrl = response.body.redirectUrl;
-    String reference = response.body.referenceCode;
-    System.out.println("Redirect customer to: " + checkoutUrl);
-}
+```
+
+**Kotlin**
+```kotlin
+val payload = CreatePaymentPayload(
+    "15000", "Order_8821", "Description",
+    listOf(Gateway.ZAIN, Gateway.CREDIT_CARD),
+    "https://callback.url", "https://webhook.url",
+    true, true, false
+)
+val response = client.createPayment(payload)
 ```
 
 ### 3. Check Payment Status
-```java
-String reference = "Order_8821";
-var statusResponse = client.getPaymentByReference(reference);
 
-if (statusResponse.statusCode == 200) {
-    System.out.println("Current Status: " + statusResponse.body.status);
-    
-    // Check specific status
-    if (statusResponse.body.status == PaymentStatus.PAID) {
-        System.out.println("Success! Order fulfilled.");
-    }
-}
+**Java**
+```java
+var resp = client.getPaymentByReference("Order_8821");
+if (resp.body.status == PaymentStatus.PAID) { /* Success */ }
+```
+
+**Kotlin**
+```kotlin
+val resp = client.getPaymentByReference("Order_8821")
+if (resp.body.status == PaymentStatus.PAID) { /* Success */ }
 ```
 
 ---
@@ -108,11 +105,6 @@ if (statusResponse.statusCode == 200) {
 | `TIMED_OUT` | The payment session expired before completion. |
 
 ---
-
-## 📖 SDK Features
-- **Secure Ed25519 Signing**: Validates your identity for every request.
-- **Full Iraqi Gateway Support**: ZAIN, ASIA, FIB, and more.
-- **Modern Architecture**: Built for Java 17+ and high-concurrency.
 
 ## 📄 License
 This project is licensed under the Apache License 2.0.
