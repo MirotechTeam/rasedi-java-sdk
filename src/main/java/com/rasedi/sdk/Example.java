@@ -9,9 +9,9 @@ import java.util.Arrays;
 
 public class Example {
     public static void main(String[] args) {
-        String secretKey = "test_ipst4zIRsFCuePlfeLZ0xQZe9DJbMEOTL40ODKMiqDpbow";
+        String secretKey = "test_ipstL5F_aIv8UTU6WUO-T1oQIF--iVPbL95ejIgplGE1eA";
         String privateKey = "-----BEGIN PRIVATE KEY-----\n" +
-            "MC4CAQAwBQYDK2VwBCIEIGpUFWEwDxjxR3OtYv/5QhdIsrIt4pcCaoWLHskHf7gJ\n" +
+            "MC4CAQAwBQYDK2VwBCIEIHDIh1JGYTYGVyYn05GgKycVchI/lCU3GjelOVw4f6GX\n" +
             "-----END PRIVATE KEY-----";
 
         try {

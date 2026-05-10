@@ -20,4 +20,6 @@ public class PaymentResponseBody {
     public PaymentStatus status;
     /** The amount to be paid out to the merchant */
     public String payoutAmount;
+    /** The history of the payment */
+    public java.util.List<PaymentHistoryItem> history;
 }

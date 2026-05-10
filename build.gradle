@@ -32,6 +32,21 @@ application {
     mainClass = 'com.rasedi.sdk.KotlinExampleKt'
 }
 
+tasks.register('runJava', JavaExec) {
+    mainClass = 'com.rasedi.sdk.Example'
+    classpath = sourceSets.main.runtimeClasspath
+}
+
+tasks.register('runTestSign', JavaExec) {
+    mainClass = 'com.rasedi.sdk.TestSign'
+    classpath = sourceSets.main.runtimeClasspath
+}
+
+tasks.register('runCheckStatus', JavaExec) {
+    mainClass = 'com.rasedi.sdk.CheckStatus'
+    classpath = sourceSets.main.runtimeClasspath
+}
+
 publishing {
     repositories {
         maven {
