@@ -1,6 +1,14 @@
 package com.rasedi.sdk;
 
+/**
+ * Example class to test the signature generation logic.
+ */
 public class TestSign {
+    /**
+     * Main method to execute the TestSign example.
+     * @param args command line arguments
+     * @throws Exception if signature generation fails
+     */
     public static void main(String[] args) throws Exception {
         String privateKey = "-----BEGIN PRIVATE KEY-----\n" +
             "MC4CAQAwBQYDK2VwBCIEIHDIh1JGYTYGVyYn05GgKycVchI/lCU3GjelOVw4f6GX\n" +

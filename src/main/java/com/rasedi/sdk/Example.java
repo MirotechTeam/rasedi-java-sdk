@@ -7,7 +7,14 @@ import com.rasedi.sdk.models.PaymentResponseBody;
 
 import java.util.Arrays;
 
+/**
+ * An example demonstrating how to use the Rasedi SDK to create, check, and cancel a payment.
+ */
 public class Example {
+    /**
+     * Main method to execute the Example logic.
+     * @param args command line arguments
+     */
     public static void main(String[] args) {
         String secretKey = "test_ipstL5F_aIv8UTU6WUO-T1oQIF--iVPbL95ejIgplGE1eA";
         String privateKey = "-----BEGIN PRIVATE KEY-----\n" +

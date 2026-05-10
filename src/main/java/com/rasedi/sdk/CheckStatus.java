@@ -4,7 +4,14 @@ import com.rasedi.sdk.models.ApiResponse;
 import com.rasedi.sdk.models.PaymentResponseBody;
 import com.rasedi.sdk.models.PaymentHistoryItem;
 
+/**
+ * Example class to check the status of a specific payment.
+ */
 public class CheckStatus {
+    /**
+     * Main method to execute the CheckStatus example.
+     * @param args command line arguments
+     */
     public static void main(String[] args) {
         String secretKey = "test_ipstL5F_aIv8UTU6WUO-T1oQIF--iVPbL95ejIgplGE1eA";
         String privateKey = "-----BEGIN PRIVATE KEY-----\n" +

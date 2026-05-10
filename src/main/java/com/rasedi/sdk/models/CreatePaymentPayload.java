@@ -26,6 +26,18 @@ public class CreatePaymentPayload {
     /** If true, the checkout page will ask for the customer's phone number */
     private boolean collectCustomerPhoneNumber;
 
+    /**
+     * Constructs a CreatePaymentPayload.
+     * @param amount The payment amount.
+     * @param title The title of the payment session.
+     * @param description A short description.
+     * @param gateways List of allowed gateways.
+     * @param redirectUrl URL to redirect the customer.
+     * @param callbackUrl Server-to-server webhook URL.
+     * @param collectFeeFromCustomer If true, gateway fee collected from customer.
+     * @param collectCustomerEmail If true, asks for customer's email.
+     * @param collectCustomerPhoneNumber If true, asks for customer's phone number.
+     */
     public CreatePaymentPayload(String amount, String title, String description, List<Gateway> gateways, String redirectUrl, String callbackUrl, boolean collectFeeFromCustomer, boolean collectCustomerEmail, boolean collectCustomerPhoneNumber) {
         this.amount = amount;
         this.title = title;
